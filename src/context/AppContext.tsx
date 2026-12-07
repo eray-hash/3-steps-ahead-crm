@@ -113,7 +113,7 @@ export type AppData = {
   fragenkataloge: FragenkatalogFrage[]
 }
 
-const STORAGE_KEY = '3sa-patent-daten-v5'
+const STORAGE_KEY = '3sa-patent-daten-v6'
 
 // Eigener, von AppData getrennter Key: merkt sich pro Browser, ob die einmalige Lokal-zu-Supabase-
 // Migration (siehe migriereLokaleDatenFallsLeer) für dieses Gerät schon versucht wurde — unabhängig
@@ -247,6 +247,8 @@ let lokalerStandVorSync: Partial<AppData> | null = null
 
 function loadInitial(): AppData {
   try {
+    // Ältere Stände enthielten die gelöschten Beispieldaten (bis 07.12.2026) — nicht mehr laden, entfernen.
+    for (let v = 1; v <= 5; v++) localStorage.removeItem(`3sa-patent-daten-v${v}`)
     const raw = localStorage.getItem(STORAGE_KEY)
     if (raw) {
       const parsed = JSON.parse(raw) as AppData

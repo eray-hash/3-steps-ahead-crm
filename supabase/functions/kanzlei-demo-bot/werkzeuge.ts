@@ -1,6 +1,6 @@
 // Werkzeuge des Kanzlei-Assistenten der Vorführung — dieselben Fähigkeiten wie beim Mayer-Assistenten,
-// aber auf dem Beispieldaten-Stand des jeweiligen Chats (Tabelle demo_kanzlei_chat). Jede Änderung bleibt
-// in diesem Chat gespeichert, bis /neu den Ausgangsstand wiederherstellt.
+// auf dem eigenen Stand des jeweiligen Chats (Tabelle demo_kanzlei_chat). Der Stand startet leer (keine
+// Beispieldaten mehr seit 07.12.2026); jede Änderung bleibt in diesem Chat gespeichert, bis /neu ihn leert.
 
 export type Akte = {
   id: string
@@ -30,33 +30,11 @@ export type Stand = {
 }
 
 export const BEREICHE = ['Patente', 'Marken', 'Designs', 'Durchsetzung & Verteidigung', 'Lizenzen & Schutzrechtsbewertung', 'Arbeitnehmererfinderrecht']
-export const TEAM = ['Jens Sebastian', 'Markus Weber', 'Lena Schubert', 'Tobias Krämer']
+export const TEAM = ['Jens Sebastian']
 
-/** Ausgangsstand aus den Beispieldaten, auf heute verschoben. */
-// deno-lint-ignore no-explicit-any
-export function ausgangsstand(daten: any, heute: string): Stand {
-  const verschoben = verschiebe(JSON.stringify(daten), daten.stand, heute)
-  const d = JSON.parse(verschoben)
-  let n = 0
-  return {
-    heute,
-    // deno-lint-ignore no-explicit-any
-    akten: d.akten.map((a: any) => ({ ...a, id: `a${++n}`, verlauf: a.verlauf ?? [], dokumente: a.dokumente ?? [] })),
-    rechnungen: d.rechnungen,
-    projekte: d.projekte,
-    // deno-lint-ignore no-explicit-any
-    todos: d.todos.map((t: any, i: number) => ({ ...t, id: `t${i + 1}` })),
-    termine: [],
-    naechsteNr: 1040,
-  }
-}
-
-const TAG = 86_400_000
-/** Alle ISO-Daten (JJJJ-MM-TT) im Text um die Tage zwischen `von` und `nach` verschieben. */
-export function verschiebe(text: string, von: string, nach: string): string {
-  const tage = Math.round((Date.parse(nach) - Date.parse(von)) / TAG)
-  if (!tage) return text
-  return text.replace(/\b(\d{4}-\d{2}-\d{2})\b/g, (iso) => new Date(Date.parse(iso) + tage * TAG).toISOString().slice(0, 10))
+/** Ausgangsstand eines Chats: leer. Es gibt nur, was der Nutzer selbst anlegt. */
+export function ausgangsstand(heute: string): Stand {
+  return { heute, akten: [], rechnungen: [], projekte: [], todos: [], termine: [], naechsteNr: 1001 }
 }
 
 const klein = (s: string) => s.toLowerCase().replace(/[^a-z0-9äöüß]+/g, ' ').trim()

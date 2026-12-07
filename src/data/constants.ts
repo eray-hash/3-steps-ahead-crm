@@ -57,7 +57,7 @@ export const VORLAGEN_KATEGORIEN: { id: 'vollmacht' | 'schreiben' | 'vertraege' 
 // AppContext.tsx diese anfänglichen Platzhalter-Namen beim Laden durch die echte, aktive
 // Mitarbeiter-Liste aus Supabase (siehe hydrateFromSupabase in crmSync.ts). Im Demo-Modus (ohne
 // Supabase) bleiben die Platzhalter bestehen, da es dort keine echten Mitarbeiter-Accounts gibt.
-export let MITARBEITER = ["Jens Sebastian", "Markus Weber", "Lena Schubert"]
+export let MITARBEITER = ["Jens Sebastian"]
 
 export function setMitarbeiterListe(namen: string[]) {
   if (namen.length > 0) MITARBEITER = namen

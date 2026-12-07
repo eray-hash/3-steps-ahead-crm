@@ -19,9 +19,9 @@ export const BRIEFKOPF_ID = 'briefkopf'
 
 export const BRIEFKOPF: Briefkopf = {
   name: '3 Steps Ahead Patentanwälte',
-  unterzeilen: ['Jens Sebastian · Markus Weber, Dipl.-Ing. (Maschinenbau)', 'Patentanwälte · zugelassene Vertreter beim Europäischen Patentamt', 'Standort Stuttgart: Königstraße 17 · 70173 Stuttgart', 'Standort München: Leopoldstraße 31 · 80802 München'],
+  unterzeilen: ['Jens Sebastian', 'Patentanwalt · zugelassener Vertreter beim Europäischen Patentamt', 'Standort Stuttgart: Königstraße 17 · 70173 Stuttgart', 'Standort München: Leopoldstraße 31 · 80802 München'],
   seitenleiste: [],
-  fusszeilen: ['3 Steps Ahead Patentanwälte · Stuttgart · München', 'Beispieldokument – erfundene Daten'],
+  fusszeilen: ['3 Steps Ahead Patentanwälte · Stuttgart · München', 'Vorführversion'],
 }
 
 const istTextliste = (x: unknown): x is string[] => Array.isArray(x) && x.every((e) => typeof e === 'string')

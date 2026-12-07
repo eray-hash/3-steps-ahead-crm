@@ -142,7 +142,7 @@ export function Layout({ children }: { children: ReactNode }) {
   }
 
   function resetData() {
-    if (confirm('Alle Beispieldaten zurücksetzen? Änderungen gehen verloren.')) {
+    if (confirm('Alle Daten in diesem Browser löschen? Das lässt sich nicht rückgängig machen.')) {
       dispatch({ type: 'RESET' })
     }
   }
@@ -165,7 +165,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </button>
           <Logo hoehe={20} className="sm:hidden" />
           <Logo hoehe={32} className="hidden sm:inline-flex" />
-          <span className="flex-shrink-0 whitespace-nowrap rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 ring-1 ring-slate-200 sm:px-2 sm:text-[11px]"><span className="hidden lg:inline">Vorführversion · </span>Beispieldaten</span>
+          <span className="flex-shrink-0 whitespace-nowrap rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 ring-1 ring-slate-200 sm:px-2 sm:text-[11px]">Vorführversion</span>
           <span className="hidden min-w-0 items-center gap-1 rounded-full bg-accent-50 px-2.5 py-1 text-xs font-medium text-accent-700 sm:ml-2 sm:inline-flex">
             <aktuellerBereich.icon size={12} className="flex-shrink-0" />
             <span className="truncate">{aktuellerBereich.label}</span>
@@ -324,7 +324,7 @@ export function Layout({ children }: { children: ReactNode }) {
                         </MenuItem>
                         {state.rolle === 'geschaeftsfuehrung' && (
                           <MenuItem icon={<RotateCcw size={15} />} onClick={() => { setProfilMenuOpen(false); resetData() }}>
-                            Daten zurücksetzen
+                            Alle Daten löschen
                           </MenuItem>
                         )}
                       </>

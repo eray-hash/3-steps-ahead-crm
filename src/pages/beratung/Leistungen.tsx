@@ -76,7 +76,7 @@ export function Leistungen() {
         Projektpauschalen und laufende Mandate nach individueller Vereinbarung.
       </p>
 
-      {!isSupabaseConfigured && <p className="mt-4 text-sm text-slate-400">Vorführfassung mit Beispieldaten.</p>}
+      {!isSupabaseConfigured && <p className="mt-4 text-sm text-slate-400">Vorführfassung.</p>}
     </div>
   )
 }

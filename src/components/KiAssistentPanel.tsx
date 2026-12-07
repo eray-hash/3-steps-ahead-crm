@@ -943,7 +943,7 @@ export function KiAssistentPanel({ open, onToggle }: { open: boolean; onToggle: 
 
         {!isEmailGatewayConfigured && (
           <div className="mx-4 mb-2 rounded-lg bg-slate-50 p-2 text-xs text-slate-500">
-            Vorführversion: Der Assistent antwortet aus den Beispieldaten, z. B. „Welche Fristen stehen diese Woche an?“ oder „Wie ist der Stand bei Hoffmann?“
+            Vorführversion: Der Assistent antwortet aus Ihren Einträgen in diesem Browser, z. B. „Welche Fristen stehen diese Woche an?“
           </div>
         )}
 

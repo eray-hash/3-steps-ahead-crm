@@ -38,7 +38,7 @@ export function RollenAuswahl() {
           </button>
         </div>
         <p className="mt-6 text-center text-xs text-slate-400">
-          Vorführfassung mit Beispieldaten — im Echtbetrieb meldet sich jeder Mitarbeiter mit eigenem Zugang an.
+          Vorführfassung — im Echtbetrieb meldet sich jeder Mitarbeiter mit eigenem Zugang an.
         </p>
       </div>
     </div>

@@ -32,7 +32,7 @@ export function druckeBlatt(titel: string, untertitel: string, abschnitte: Druck
     table{border-collapse:collapse;width:100%}td,th{padding:3px 6px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
     th{font-size:11px;color:#64748b}td.b{width:32%;color:#475569}
     .fuss{margin-top:16px;color:#64748b;font-size:10px}
-  </style></head><body><h1>${html(titel)}</h1><p class="u">${html(untertitel)}</p>${teile}<p class="fuss">3 Steps Ahead Patentanwälte · Beispieldokument – erfundene Daten</p></body></html>`)
+  </style></head><body><h1>${html(titel)}</h1><p class="u">${html(untertitel)}</p>${teile}<p class="fuss">3 Steps Ahead Patentanwälte · Vorführversion</p></body></html>`)
   fenster.document.close()
   fenster.focus()
   fenster.print()

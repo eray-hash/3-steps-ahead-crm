@@ -2,12 +2,11 @@
 // Assistent der Mayer Holding: Fragen zu Akten, Fristen, To-dos, Terminen und Rechnungen beantworten,
 // Akten anlegen und ändern, Notizen, Fristen, To-dos, Termine, Rechnungen (als PDF), Schreiben als PDF,
 // Fotos und PDFs lesen und ablegen, Sprachnachrichten, Erinnerungen, Mail-Entwürfe und ein Morgen-Briefing.
-// Alles auf erfundenen Beispieldaten (daten.json aus src/data/seedKanzlei.ts). Jeder Chat hat seinen eigenen
-// Stand in der Tabelle demo_kanzlei_chat; /neu setzt ihn zurück. Mails werden nie wirklich verschickt.
+// Jeder Chat hat seinen eigenen Stand in der Tabelle demo_kanzlei_chat; er startet leer (die Beispieldaten
+// wurden am 07.12.2026 gelöscht), /neu leert ihn wieder. Mails werden nie wirklich verschickt.
 import { createClient } from 'npm:@supabase/supabase-js@2.119.0'
-import daten from './daten.json' with { type: 'json' }
 import { PROFILBILD_JPG_BASE64 } from './profilbild.ts'
-import { ausgangsstand, fuehreAus, type Stand, verschiebe, WERKZEUGE } from './werkzeuge.ts'
+import { ausgangsstand, fuehreAus, type Stand, WERKZEUGE } from './werkzeuge.ts'
 import { erstellePdf } from './pdf.ts'
 
 const BOT_TOKEN = Deno.env.get('DEMO_BOT_TOKEN') ?? ''
@@ -17,7 +16,7 @@ const GROQ_API_KEY = Deno.env.get('GROQ_API_KEY') ?? ''
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
 const MODELL = 'claude-sonnet-5-5'
 const NUTZER = 'Jens Sebastian'
-const NAMEN = 'Jens Sebastian, Markus Weber, Lena Schubert, Tobias Krämer, 3 Steps Ahead, DPMA, EPA, EUIPO, Patent, Gebrauchsmuster, Marke, Prioritätsfrist, Prüfungsbescheid, Einspruch, Erfindungsmeldung'
+const NAMEN = 'Jens Sebastian, 3 Steps Ahead, DPMA, EPA, EUIPO, Patent, Gebrauchsmuster, Marke, Prioritätsfrist, Prüfungsbescheid, Einspruch, Erfindungsmeldung'
 const TAGESGRENZE = 200
 const zaehler = new Map<string, number>()
 
@@ -87,10 +86,9 @@ type Chat = { stand: Stand; verlauf: Nachricht[] }
 async function ladeChat(chatId: number): Promise<Chat> {
   const heute = heuteIso()
   const { data } = await db.from('demo_kanzlei_chat').select('stand, verlauf').eq('chat_id', chatId).maybeSingle()
-  if (!data?.stand) return { stand: ausgangsstand(daten, heute), verlauf: [] }
-  let stand = data.stand as Stand
-  // Ein neuer Tag: alles mitschieben, damit Fristen „in 2 Tagen“ bleiben (Vorführung).
-  if (stand.heute !== heute) stand = { ...JSON.parse(verschiebe(JSON.stringify(stand), stand.heute, heute)), heute }
+  if (!data?.stand) return { stand: ausgangsstand(heute), verlauf: [] }
+  // Daten bleiben, wie sie eingetragen wurden; nur das Tagesdatum wird nachgeführt.
+  const stand = { ...(data.stand as Stand), heute }
   return { stand, verlauf: (data.verlauf as Nachricht[]) ?? [] }
 }
 async function speichereChat(chatId: number, chat: Chat) {
@@ -102,11 +100,11 @@ async function speichereChat(chatId: number, chat: Chat) {
 function anweisung(stand: Stand): string {
   const j = berlinJetzt()
   const wochentag = new Intl.DateTimeFormat('de-DE', { weekday: 'long', timeZone: 'Europe/Berlin' }).format(new Date())
-  return `Du bist der persönliche KI-Assistent der Patentanwaltskanzlei „3 Steps Ahead“ (Recht · Wirtschaft · Technik) in Telegram — Teil des CRM-Systems „Fundament CRM“. Angemeldet ist ${NUTZER}, Patentanwalt. Team: Jens Sebastian, Markus Weber, Lena Schubert, Tobias Krämer. Jetzt: ${wochentag}, ${j.datum.slice(8, 10)}.${j.datum.slice(5, 7)}.${j.datum.slice(0, 4)}, ${j.text} Uhr.
+  return `Du bist der persönliche KI-Assistent der Patentanwaltskanzlei „3 Steps Ahead“ (Recht · Wirtschaft · Technik) in Telegram — Teil des CRM-Systems „Fundament CRM“. Angemeldet ist ${NUTZER}, Patentanwalt. Jetzt: ${wochentag}, ${j.datum.slice(8, 10)}.${j.datum.slice(5, 7)}.${j.datum.slice(0, 4)}, ${j.text} Uhr.
 
-Das ist eine Vorführung mit frei erfundenen Beispieldaten. Du arbeitest aber wirklich: Mit den Werkzeugen legst du an, änderst, erstellst PDFs und setzt Erinnerungen — alles bleibt in diesem Chat gespeichert. Nur E-Mails gehen nie wirklich raus.
+Der Stand startet leer: Es gibt nur Akten, Fristen, To-dos, Termine und Rechnungen, die der Nutzer selbst angelegt hat. Ist noch nichts da, sag das schlicht und biete an, etwas anzulegen. Du arbeitest wirklich: Mit den Werkzeugen legst du an, änderst, erstellst PDFs und setzt Erinnerungen — alles bleibt in diesem Chat gespeichert. Nur E-Mails gehen nie wirklich raus.
 
-Was du kannst (sag das, wenn gefragt): Fragen zu Akten, Fristen, To-dos, Terminen, Rechnungen und Projekten beantworten; Akten anlegen und ändern; Notizen in Akten; Fristen setzen, verschieben, abhaken; To-dos anlegen, ändern, erledigen, Kollegen zuweisen; Termine eintragen; Rechnungen als PDF erstellen und Status ändern; Briefe, Protokolle, Stellungnahmen, Angebote als PDF im Briefkopf; Fotos und PDFs lesen, zusammenfassen und in der richtigen Akte ablegen; Sprachnachrichten verstehen; Erinnerungen zu einer Uhrzeit; E-Mail-Entwürfe; jeden Werktag um 8 Uhr ein Morgen-Briefing.
+Was du kannst (sag das, wenn gefragt): Fragen zu Akten, Fristen, To-dos, Terminen, Rechnungen und Projekten beantworten; Akten anlegen und ändern; Notizen in Akten; Fristen setzen, verschieben, abhaken; To-dos anlegen, ändern, erledigen; Termine eintragen; Rechnungen als PDF erstellen und Status ändern; Briefe, Protokolle, Stellungnahmen, Angebote als PDF im Briefkopf; Fotos und PDFs lesen, zusammenfassen und in der richtigen Akte ablegen; Sprachnachrichten verstehen; Erinnerungen zu einer Uhrzeit; E-Mail-Entwürfe; jeden Werktag um 8 Uhr ein Morgen-Briefing.
 
 So arbeitest du:
 - Deutsch, Anrede „Sie“, knapp und konkret wie ein erfahrener Kanzleiassistent.
@@ -193,15 +191,14 @@ const BEGRUESSUNG = `Guten Tag, Herr Sebastian.
 Ich bin Ihr Kanzleiassistent von 3 Steps Ahead. Schreiben oder sprechen Sie einfach, z. B.:
 • Was steht heute an?
 • Welche Fristen laufen diese Woche ab?
-• Was ist der Stand bei Neckarwerk Antriebstechnik?
-• Leg ein To-do für Markus an: Erfindergespräch vorbereiten, Freitag.
-• Trag mir morgen 10 Uhr ein Telefonat mit Dr. Kellermann ein.
-• Schreib einen Brief an Hoffmann Kältetechnik zum Prüfungsbescheid.
-• Erstell eine Rechnung an Amberger Feinmechanik über 1.800 € für die Recherche.
+• Leg eine Akte an: Muster GmbH, Patente, Ansprechpartnerin Frau Muster.
+• Setz bei Muster GmbH eine Frist zum Freitag: Erfindungsmeldung sichten.
+• Leg ein To-do an: Erfindergespräch vorbereiten, Freitag.
+• Trag mir morgen 10 Uhr ein Telefonat ein.
 • Erinnere mich in 15 Minuten an den Rückruf.
 Sie können mir auch Fotos und PDFs schicken – ich lese sie und lege sie in der richtigen Akte ab.
 
-/neu setzt die Beispieldaten zurück. Hinweis: Vorführung mit erfundenen Daten.`
+Ihr Stand startet leer. /neu löscht alles, was Sie hier angelegt haben.`
 
 // deno-lint-ignore no-explicit-any
 async function verarbeite(update: any) {
@@ -214,8 +211,8 @@ async function verarbeite(update: any) {
   try {
     const text: string = typeof m.text === 'string' ? m.text : ''
     if (/^\/(start|neu)\b/.test(text)) {
-      await speichereChat(chatId, { stand: ausgangsstand(daten, heuteIso()), verlauf: [] })
-      return void (await sende(chatId, text.startsWith('/neu') ? 'Die Beispieldaten sind wieder auf dem Ausgangsstand.' : BEGRUESSUNG))
+      await speichereChat(chatId, { stand: ausgangsstand(heuteIso()), verlauf: [] })
+      return void (await sende(chatId, text.startsWith('/neu') ? 'Alles gelöscht: keine Akten, Fristen, To-dos, Termine oder Rechnungen mehr in diesem Chat.' : BEGRUESSUNG))
     }
     const chat = await ladeChat(chatId)
     await telegram('sendChatAction', { chat_id: chatId, action: 'typing' })
@@ -265,6 +262,17 @@ async function verarbeite(update: any) {
 
 // ---------- Minutentakt: Erinnerungen und Morgen-Briefing ----------
 
+/** Gibt es etwas fürs Briefing? Fristen bis in 7 Tagen, Termine heute, offene To-dos, überfällige Rechnungen. */
+function hatBriefingInhalt(st: Stand, heute: string): boolean {
+  const inWoche = new Date(Date.parse(heute) + 7 * 86_400_000).toISOString().slice(0, 10)
+  return (
+    (st.akten ?? []).some((a) => a.frist?.datum && !a.frist.erledigt && a.frist.datum <= inWoche) ||
+    (st.termine ?? []).some((t) => t.datum === heute) ||
+    (st.todos ?? []).some((t) => !t.erledigt) ||
+    (st.rechnungen ?? []).some((r) => r.status === 'Überfällig' || (r.status === 'Versendet' && !!r.zahlungsziel && r.zahlungsziel < heute))
+  )
+}
+
 async function takt() {
   const { data: faellige } = await db.from('demo_kanzlei_erinnerung').select('id, chat_id, text').eq('gesendet', false).lte('faellig', new Date().toISOString()).limit(20)
   for (const e of faellige ?? []) {
@@ -280,6 +288,8 @@ async function takt() {
     await db.from('demo_kanzlei_chat').update({ briefing_am: j.datum }).eq('chat_id', c.chat_id)
     try {
       const chat = await ladeChat(c.chat_id)
+      // Nur wenn es echte Einträge gibt, die heute wichtig sind — sonst bleibt der Bot still.
+      if (!hatBriefingInhalt(chat.stand, j.datum)) continue
       const r = await claude(anweisung(chat.stand), [{ role: 'user', content: 'Erstelle das Morgen-Briefing für heute: Begrüßung „Guten Morgen, Herr Sebastian“, dann Fristen (überfällig, heute, diese Woche), Termine heute, wichtigste To-dos (Prio A), überfällige Rechnungen. Höchstens 15 Zeilen.' }], false)
       // deno-lint-ignore no-explicit-any
       const text = (r.content ?? []).filter((b: any) => b.type === 'text').map((b: any) => b.text).join('').trim()

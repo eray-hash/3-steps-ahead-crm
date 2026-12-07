@@ -1,5 +1,5 @@
-// „Drei Säulen“: jedes Mandat rechtlich, wirtschaftlich und technisch betrachtet. Werte kommen aus den
-// Beispieldaten (data/dreiSaeulen.ts); ohne Eintrag erscheint die Karte nicht.
+// „Drei Säulen“: jedes Mandat rechtlich, wirtschaftlich und technisch betrachtet. Werte kommen aus
+// data/dreiSaeulen.ts (derzeit leer); ohne Eintrag erscheint die Karte nicht.
 import { Scale, TrendingUp, Cog } from 'lucide-react'
 import { DREI_SAEULEN } from '../data/dreiSaeulen'
 import { Card } from './ui'

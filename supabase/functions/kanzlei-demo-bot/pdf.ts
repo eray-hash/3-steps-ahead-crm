@@ -1,5 +1,5 @@
 // PDF-Dokumente der Vorführung: Brief, Protokoll, Schriftsatz, Angebot, Rechnung — mit dem Logo von
-// 3 Steps Ahead im Kopf und dem Vermerk „Vorführung · Beispieldokument“ in der Fußzeile.
+// 3 Steps Ahead im Kopf und dem Vermerk „Vorführung“ in der Fußzeile.
 import { PDFDocument, type PDFFont, type PDFPage, rgb, StandardFonts } from 'npm:pdf-lib@1.17.1'
 import { LOGO_MASSE, LOGO_PNG_BASE64 } from './logo.ts'
 
@@ -133,7 +133,7 @@ export async function erstellePdf(d: Dokument): Promise<Uint8Array> {
 
   seiten.forEach((p, i) => {
     p.drawLine({ start: { x: L, y: 18 * MM }, end: { x: A4.b - R, y: 18 * MM }, thickness: 0.6, color: LINIE })
-    p.drawText(s('Vorführung · Beispieldokument mit erfundenen Daten · erstellt mit Fundament CRM'), { x: L, y: 13 * MM, size: 7.5, font: normal, color: GRAU })
+    p.drawText(s('Vorführung · erstellt mit Fundament CRM'), { x: L, y: 13 * MM, size: 7.5, font: normal, color: GRAU })
     const sz = `Seite ${i + 1} von ${seiten.length}`
     p.drawText(sz, { x: A4.b - R - normal.widthOfTextAtSize(sz, 7.5), y: 13 * MM, size: 7.5, font: normal, color: GRAU })
   })

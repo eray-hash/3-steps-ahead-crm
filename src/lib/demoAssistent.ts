@@ -1,4 +1,4 @@
-// Assistent der Vorführfassung: antwortet ohne Server direkt aus den Beispieldaten im Browser.
+// Assistent der Vorführfassung: antwortet ohne Server direkt aus den Einträgen im Browser.
 import type { AppData } from '../context/AppContext'
 import { KUNDEN_BEREICHE } from '../data/kundenBereiche'
 import { fmtDate, today } from './dates'
@@ -68,9 +68,8 @@ export function demoAntwort(state: AppData, frage: string): string {
   }
 
   return [
-    'In der Vorführfassung beantworte ich Fragen direkt aus den Beispieldaten. Probieren Sie zum Beispiel:',
+    'In der Vorführfassung beantworte ich Fragen direkt aus Ihren Einträgen in diesem Browser. Probieren Sie zum Beispiel:',
     '• „Welche Fristen stehen diese Woche an?“',
-    '• „Wie ist der Stand bei Hoffmann?“',
     '• „Welche Honorarrechnungen sind offen?“',
     '',
     'Im Echtbetrieb lege ich außerdem Notizen und Aufgaben an, lese Unterlagen in der Akte und bereite Schreiben vor – auch per Sprachnachricht vom Handy.',
