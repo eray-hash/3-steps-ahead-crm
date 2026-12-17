@@ -14,8 +14,7 @@ export function RollenAuswahl() {
     <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
       <div className="w-full max-w-2xl">
         <div className="mb-8 text-center">
-          <div className="mb-2 flex justify-center"><Logo hoehe={72} /></div>
-          <p className="mb-6 text-xs font-medium uppercase tracking-[0.25em] text-slate-500">Recht · Wirtschaft · Technik</p>
+          <div className="mb-6 flex justify-center"><Logo hoehe={72} /></div>
           <h1 className="text-xl font-semibold text-slate-800">Mandantenverwaltung</h1>
           <p className="mt-1 text-sm text-slate-500">Wer meldet sich an?</p>
         </div>

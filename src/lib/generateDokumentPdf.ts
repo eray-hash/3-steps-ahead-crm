@@ -25,7 +25,7 @@ export function generateDokumentPdf(params: {
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(9)
   doc.setTextColor(100)
-  doc.text('3 Steps Ahead Patentanwälte · Stuttgart · München · Vorführversion', marginLeft, y)
+  doc.text('OTT & SEBASTIAN Patentanwaltskanzlei · Heiligenhaus · Vorführversion', marginLeft, y)
   y += 10
 
   doc.setTextColor(20)

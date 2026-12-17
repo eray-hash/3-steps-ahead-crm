@@ -527,7 +527,7 @@ export function baueArbeitsmappe(buchungen: KontoBuchung[], dateien: Kontoauszug
   utils.book_append_sheet(wb, blattMonate(a), 'Monatsübersicht')
   utils.book_append_sheet(wb, blattTransaktionen(buchungen), 'Transaktionen')
   utils.book_append_sheet(wb, blattInfo(a, dateien, { titel: meta.titel, erstelltAm: meta.erstelltAm ?? new Date() }), 'Info')
-  wb.Props = { Title: meta.titel, Author: '3 Steps Ahead CRM' }
+  wb.Props = { Title: meta.titel, Author: 'OTT & SEBASTIAN CRM' }
   return wb
 }
 

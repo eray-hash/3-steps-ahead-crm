@@ -69,7 +69,7 @@ export function ObjektlisteWeitergeben({ open, onClose, objekte, absender }: { o
   const hinweis = nichtOeffentlich ? 'Vertraulich – diese Objekte werden nicht öffentlich angeboten. Weitergabe nur nach Absprache.' : ''
 
   function alsText(): string {
-    const kopf = `Objektliste – 3 Steps Ahead Patentanwälte, Stand ${fmtDate(today())}`
+    const kopf = `Objektliste – OTT & SEBASTIAN Patentanwaltskanzlei, Stand ${fmtDate(today())}`
     const liste = zeilen.map((z) => `${z.nr}. ${aktiv.map((s) => z[s.id]).join(' · ')}`)
     return [kopf, hinweis, '', ...liste, '', `Bei Interesse melden Sie sich gern bei ${absender}.`].filter((x, i) => x !== '' || i > 1).join('\n')
   }
@@ -122,7 +122,7 @@ export function ObjektlisteWeitergeben({ open, onClose, objekte, absender }: { o
       body{font-family:Arial,Helvetica,sans-serif;color:#1e293b;margin:32px}h1{font-size:18px;margin:0 0 4px}p{font-size:12px;color:#475569;margin:0 0 14px}
       table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid #cbd5e1;padding:7px 8px;text-align:left;vertical-align:top}
       th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#64748b}.hinweis{font-weight:bold;color:#1e293b}.fuss{margin-top:18px}
-    </style></head><body><h1>Objektliste</h1><p>3 Steps Ahead Patentanwälte · Stand ${html(fmtDate(today()))}</p>
+    </style></head><body><h1>Objektliste</h1><p>OTT &amp; SEBASTIAN Patentanwaltskanzlei · Stand ${html(fmtDate(today()))}</p>
     ${hinweis ? `<p class="hinweis">${html(hinweis)}</p>` : ''}
     <table><thead><tr><th>Nr.</th>${kopf}</tr></thead><tbody>${rumpf}</tbody></table>
     <p class="fuss">Bei Interesse melden Sie sich gern bei ${html(absender)}.</p></body></html>`)

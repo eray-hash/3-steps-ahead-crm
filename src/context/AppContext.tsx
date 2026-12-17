@@ -231,7 +231,7 @@ function buildSeed(): AppData {
       name: CURRENT_USER,
       telefon: '',
       email: 'j.sebastian@3stepsahead.de',
-      signaturHtml: `<p><strong>${CURRENT_USER}</strong><br/>Patentanwalt &amp; Geschäftsführer<br/>3 Steps Ahead Patentanwälte</p>`,
+      signaturHtml: `<p><strong>${CURRENT_USER}</strong><br/>Patentanwalt &amp; Geschäftsführer<br/>OTT &amp; SEBASTIAN Patentanwaltskanzlei</p>`,
     },
     fragenkataloge: DEFAULT_FRAGENKATALOG,
   }
@@ -245,13 +245,33 @@ function buildSeed(): AppData {
 // greift und den bereits geleerten State zurückschreibt — real beim Testen aufgetreten.
 let lokalerStandVorSync: Partial<AppData> | null = null
 
+// Die Kanzlei heißt seit 17.12.2026 OTT & SEBASTIAN. Im Browser gespeicherte Mustertexte und die Signatur
+// tragen noch den alten Namen: nur diese Texte nachziehen, Akten und andere Einträge bleiben unberührt.
+function mitNeuemKanzleinamen(stand: AppData): AppData {
+  const neu = (json: string, und: string) =>
+    json
+      .replaceAll('die Patentanwälte 3 Steps Ahead', `die OTT ${und} SEBASTIAN Patentanwaltskanzlei`)
+      .replaceAll('den Patentanwälten 3 Steps Ahead', `der OTT ${und} SEBASTIAN Patentanwaltskanzlei`)
+      .replaceAll('3 Steps Ahead Patentanwälte', `OTT ${und} SEBASTIAN Patentanwaltskanzlei`)
+      .replaceAll('3 Steps Ahead', `OTT ${und} SEBASTIAN`)
+      .replaceAll('Königstraße 17, 70173 Stuttgart', 'Geranienweg 7, 42579 Heiligenhaus')
+  const felder = Object.entries(stand).map(([k, v]) => {
+    if (v && (k.startsWith('vorlagen') || k === 'mailVorlagen')) return [k, JSON.parse(neu(JSON.stringify(v), '&'))]
+    return [k, v]
+  })
+  const ergebnis = Object.fromEntries(felder) as AppData
+  if (ergebnis.profil?.signaturHtml) ergebnis.profil = { ...ergebnis.profil, signaturHtml: neu(ergebnis.profil.signaturHtml, '&amp;') }
+  return ergebnis
+}
+
 function loadInitial(): AppData {
   try {
     // Ältere Stände enthielten die gelöschten Beispieldaten (bis 07.12.2026) — nicht mehr laden, entfernen.
     for (let v = 1; v <= 5; v++) localStorage.removeItem(`3sa-patent-daten-v${v}`)
     const raw = localStorage.getItem(STORAGE_KEY)
     if (raw) {
-      const parsed = JSON.parse(raw) as AppData
+      const gelesen = JSON.parse(raw) as AppData
+      const parsed = gelesen && mitNeuemKanzleinamen(gelesen)
       if (parsed && Array.isArray(parsed.kunden) && Array.isArray(parsed.objekte)) {
         // Ältere localStorage-Stände kennen den Fonds-Investorenbereich noch nicht
         if (!Array.isArray(parsed.fondsInvestoren)) parsed.fondsInvestoren = []
@@ -291,7 +311,7 @@ function loadInitial(): AppData {
             name: CURRENT_USER,
             telefon: '',
             email: '',
-            signaturHtml: `<p><strong>${CURRENT_USER}</strong><br/>3 Steps Ahead</p>`,
+            signaturHtml: `<p><strong>${CURRENT_USER}</strong><br/>OTT &amp; SEBASTIAN</p>`,
           }
         }
         if (!Array.isArray(parsed.fragenkataloge)) parsed.fragenkataloge = DEFAULT_FRAGENKATALOG

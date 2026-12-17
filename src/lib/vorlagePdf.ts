@@ -53,8 +53,9 @@ export function erzeugeVorlagePdf(params: {
 
   function kopfZeichnen() {
     try {
-      const lb = 46
-      doc.addImage(LOGO_DATEN, 'PNG', seitenBreite - 16 - lb, OBEN - 7, lb, (lb * 451) / 1449)
+      const lh = 17
+      const lb = (lh * 374) / 400
+      doc.addImage(LOGO_DATEN, 'PNG', seitenBreite - 16 - lb, OBEN - 7, lb, lh)
     } catch {
       // ohne Logo weiter
     }

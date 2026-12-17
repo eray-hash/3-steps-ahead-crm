@@ -1,4 +1,4 @@
-// Zentrale Typdefinitionen für das 3 Steps Ahead CRM
+// Zentrale Typdefinitionen für das OTT & SEBASTIAN CRM
 
 export type Bereich =
   | 'beratung'
@@ -71,7 +71,7 @@ export type Rechnung = {
 
 export type MahnstufeId = 'erinnerung' | 'mahnung1' | 'mahnung2' | 'inkasso'
 
-// Gegenstück zu Rechnung: Geld, das 3 Steps Ahead selbst schuldet (Lieferanten-/Kostenrechnungen),
+// Gegenstück zu Rechnung: Geld, das OTT & SEBASTIAN selbst schuldet (Lieferanten-/Kostenrechnungen),
 // nicht an einen Kunden gebunden — Rechnung modelliert ausschließlich Geld, das Kunden dem Unternehmen
 // schulden. Wird sowohl automatisch aus eingehenden E-Mails erkannt (quelle
 // 'email-automatisch', siehe inbound-email) als auch manuell angelegt. Die KI kann nicht in

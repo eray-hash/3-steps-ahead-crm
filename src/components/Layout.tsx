@@ -163,7 +163,7 @@ export function Layout({ children }: { children: ReactNode }) {
           >
             <Menu size={20} />
           </button>
-          <Logo hoehe={20} className="sm:hidden" />
+          <Logo hoehe={26} nurZeichen className="sm:hidden" />
           <Logo hoehe={32} className="hidden sm:inline-flex" />
           <span className="flex-shrink-0 whitespace-nowrap rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 ring-1 ring-slate-200 sm:px-2 sm:text-[11px]">Vorführversion</span>
           <span className="hidden min-w-0 items-center gap-1 rounded-full bg-accent-50 px-2.5 py-1 text-xs font-medium text-accent-700 sm:ml-2 sm:inline-flex">

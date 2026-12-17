@@ -5,7 +5,7 @@ import { Card, PrimaryButton, SecondaryButton, Modal, Field, inputClass, StatusB
 import { fmtDate, fmtEUR, today, uid } from '../../lib/dates'
 import type { Verbindlichkeit, VerbindlichkeitStatus } from '../../types'
 
-// Gegenstück zur Rechnungen-Seite: Geld, das 3 Steps Ahead selbst schuldet (Lieferanten-/
+// Gegenstück zur Rechnungen-Seite: Geld, das OTT & SEBASTIAN selbst schuldet (Lieferanten-/
 // Kostenrechnungen) statt Geld, das Kunden schulden. Wird sowohl automatisch aus eingehenden
 // E-Mails befüllt (quelle 'email-automatisch', siehe inbound-email Edge Function) als auch manuell
 // angelegt — Nutzer-Entscheidung 2026-11-06.
@@ -53,7 +53,7 @@ export function Verbindlichkeiten() {
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-semibold text-slate-800">Verbindlichkeiten</h1>
-          <p className="text-sm text-slate-500">Eingehende Rechnungen, die 3 Steps Ahead selbst bezahlen muss</p>
+          <p className="text-sm text-slate-500">Eingehende Rechnungen, die OTT & SEBASTIAN selbst bezahlen muss</p>
         </div>
         <PrimaryButton onClick={() => setAddOpen(true)}><Plus size={15} /> Neue Verbindlichkeit</PrimaryButton>
       </div>

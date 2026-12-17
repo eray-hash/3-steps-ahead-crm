@@ -18,10 +18,10 @@ export type Briefkopf = {
 export const BRIEFKOPF_ID = 'briefkopf'
 
 export const BRIEFKOPF: Briefkopf = {
-  name: '3 Steps Ahead Patentanwälte',
-  unterzeilen: ['Jens Sebastian', 'Patentanwalt · zugelassener Vertreter beim Europäischen Patentamt', 'Standort Stuttgart: Königstraße 17 · 70173 Stuttgart', 'Standort München: Leopoldstraße 31 · 80802 München'],
+  name: 'OTT & SEBASTIAN Patentanwaltskanzlei',
+  unterzeilen: ['Jens Sebastian', 'Patentanwalt · zugelassener Vertreter beim Europäischen Patentamt', 'Geranienweg 7 · 42579 Heiligenhaus'],
   seitenleiste: [],
-  fusszeilen: ['3 Steps Ahead Patentanwälte · Stuttgart · München', 'Vorführversion'],
+  fusszeilen: ['OTT & SEBASTIAN Patentanwaltskanzlei · Heiligenhaus', 'Vorführversion'],
 }
 
 const istTextliste = (x: unknown): x is string[] => Array.isArray(x) && x.every((e) => typeof e === 'string')

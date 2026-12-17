@@ -92,7 +92,7 @@ export function PublicExpose() {
     <div className="min-h-screen bg-slate-50 px-4 py-10">
       <div className="mx-auto max-w-xl">
         <div className="mb-6 text-center">
-          <p className="text-xs font-medium uppercase tracking-wide text-accent-600">3 Steps Ahead Patentanwälte · Königstraße 17, 70173 Stuttgart</p>
+          <p className="text-xs font-medium uppercase tracking-wide text-accent-600">OTT & SEBASTIAN Patentanwaltskanzlei · Geranienweg 7, 42579 Heiligenhaus</p>
           <h1 className="mt-1 text-xl font-bold text-slate-800">Exposé für Sie vorbereitet</h1>
         </div>
 

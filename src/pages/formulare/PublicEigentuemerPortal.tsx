@@ -179,7 +179,7 @@ export function PublicEigentuemerPortal() {
     <div className="min-h-screen bg-slate-50 px-4 py-10">
       <div className="mx-auto max-w-xl">
         <div className="mb-6 text-center">
-          <p className="text-xs font-medium uppercase tracking-wide text-accent-600">3 Steps Ahead Patentanwälte · Königstraße 17, 70173 Stuttgart</p>
+          <p className="text-xs font-medium uppercase tracking-wide text-accent-600">OTT & SEBASTIAN Patentanwaltskanzlei · Geranienweg 7, 42579 Heiligenhaus</p>
           <h1 className="mt-1 text-xl font-bold text-slate-800">Ihr Objekt bei uns</h1>
           <p className="mt-1 text-sm text-slate-500">{objekt.bezeichnung} · {objekt.adresse}</p>
         </div>
@@ -314,7 +314,7 @@ export function PublicEigentuemerPortal() {
         )}
 
         <p className="text-center text-xs text-slate-400">
-          Bei Fragen erreichen Sie uns jederzeit unter den Ihnen bekannten Kontaktdaten der 3 Steps Ahead Patentanwälte.
+          Bei Fragen erreichen Sie uns jederzeit unter den Ihnen bekannten Kontaktdaten der OTT & SEBASTIAN Patentanwaltskanzlei.
         </p>
       </div>
     </div>

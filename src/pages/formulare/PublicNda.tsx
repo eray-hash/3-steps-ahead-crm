@@ -95,7 +95,7 @@ export function PublicNda() {
     <div className="min-h-screen bg-slate-50 px-4 py-10">
       <div className="mx-auto max-w-xl">
         <div className="mb-6 text-center">
-          <p className="text-xs font-medium uppercase tracking-wide text-accent-600">3 Steps Ahead Patentanwälte · {KANZLEI_ANSCHRIFT}</p>
+          <p className="text-xs font-medium uppercase tracking-wide text-accent-600">OTT & SEBASTIAN Patentanwaltskanzlei · {KANZLEI_ANSCHRIFT}</p>
           <h1 className="mt-1 text-xl font-bold text-slate-800">{GEHEIMHALTUNG.titel}</h1>
         </div>
 
@@ -112,7 +112,7 @@ export function PublicNda() {
             {kunde.ansprechpartner && kunde.ansprechpartner !== kunde.firma && <p>vertreten durch {kunde.ansprechpartner}</p>}
             <p className="mb-3 text-slate-500">{GEHEIMHALTUNG.parteiBezeichnung}</p>
             <p className="mb-2">und</p>
-            <p className="font-semibold">3 Steps Ahead Patentanwälte UG</p>
+            <p className="font-semibold">OTT & SEBASTIAN Patentanwaltskanzlei</p>
             <p>{KANZLEI_ANSCHRIFT}</p>
             <p className="mb-3 text-slate-500">{GEHEIMHALTUNG.auftraggeberBezeichnung}</p>
             <p>{GEHEIMHALTUNG.ueberleitung}</p>
@@ -144,7 +144,7 @@ export function PublicNda() {
             {senden ? 'Wird übermittelt …' : 'Vereinbarung unterschreiben & absenden'}
           </PrimaryButton>
           <p className="hidden print:block print:mt-4 print:text-xs print:text-slate-400">
-            Bitte ausgedruckt, handschriftlich ausgefüllt und unterschrieben an die 3 Steps Ahead Patentanwälte zurückgeben (per Post, persönlich oder eingescannt per E-Mail).
+            Bitte ausgedruckt, handschriftlich ausgefüllt und unterschrieben an die OTT & SEBASTIAN Patentanwaltskanzlei zurückgeben (per Post, persönlich oder eingescannt per E-Mail).
           </p>
         </Card>
       </div>

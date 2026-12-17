@@ -2,13 +2,13 @@
 //
 // Bewusst NICHT hier: Bankverbindung und Steuernummer (öffentliches Repository).
 
-export const KANZLEI_ANSCHRIFT = 'Königstraße 17, 70173 Stuttgart'
+export const KANZLEI_ANSCHRIFT = 'Geranienweg 7, 42579 Heiligenhaus'
 
 // ---------- Vollmacht für das Finanzamt ----------
 export const VOLLMACHT_FINANZAMT = {
   titel: 'Vollmacht für das Finanzamt',
   einleitung: 'Hiermit bevollmächtige ich,',
-  bevollmaechtigter: ['die Kanzlei 3 Steps Ahead Patentanwälte', 'vertreten durch Jens Sebastian und Kollegen', `Adresse: ${KANZLEI_ANSCHRIFT}`],
+  bevollmaechtigter: ['die OTT & SEBASTIAN Patentanwaltskanzlei', 'vertreten durch Jens Sebastian und Kollegen', `Adresse: ${KANZLEI_ANSCHRIFT}`],
   auftrag: 'mich in allen steuerlichen Angelegenheiten gegenüber dem Finanzamt zu vertreten.',
   rechteEinleitung: 'Die Vollmacht umfasst insbesondere das Recht:',
   rechte: [
@@ -26,10 +26,10 @@ export const VOLLMACHT_FINANZAMT = {
 // ---------- Vollmacht Bank – Kreditverhandlungen ----------
 export const VOLLMACHT_BANK = {
   titel: 'Vollmacht Bank – Kreditverhandlungen',
-  bevollmaechtigter: ['Bevollmächtigte Person: 3 Steps Ahead Patentanwälte', 'Königstraße 17', '70173 Stuttgart'],
+  bevollmaechtigter: ['Bevollmächtigte Person: OTT & SEBASTIAN Patentanwaltskanzlei', 'Geranienweg 7', '42579 Heiligenhaus'],
   // {name} und {bank} werden beim Anzeigen eingesetzt.
   erteilung:
-    'Hiermit erteile ich, {name}, der 3 Steps Ahead Patentanwälte die Vollmacht, in meinem Namen und für meine Rechnung bei der Bank {bank} Verhandlungen über die Aufnahme von Krediten und Darlehen zu führen.',
+    'Hiermit erteile ich, {name}, der OTT & SEBASTIAN Patentanwaltskanzlei die Vollmacht, in meinem Namen und für meine Rechnung bei der Bank {bank} Verhandlungen über die Aufnahme von Krediten und Darlehen zu führen.',
   rechteEinleitung: 'Die bevollmächtigte Person ist berechtigt:',
   rechte: [
     'Kreditangebote zu prüfen und zu verhandeln',
@@ -148,7 +148,7 @@ export const MANDANTENFRAGEBOGEN_ERBEN = {
   datenschutzTitel: 'Datenschutzhinweis',
   datenschutz: [
     'Die im Rahmen dieses Fragebogens und durch beigefügte Unterlagen übermittelten personenbezogenen Daten werden ausschließlich zur Prüfung, Vorbereitung, Durchführung und Dokumentation der angefragten Beratung verarbeitet. Dies kann insbesondere Angaben zu Familie, möglichen Erben, Vermögen, Immobilien, Unternehmen, Beteiligungen, Finanzierungen, steuerlichen Unterlagen, Testamenten, Erbverträgen und Vollmachten umfassen.',
-    `Die Verarbeitung erfolgt nur, soweit sie für die Anbahnung oder Durchführung des Beratungsverhältnisses erforderlich ist, zur Erfüllung rechtlicher Pflichten notwendig ist oder eine rechtliche Grundlage beziehungsweise Einwilligung besteht. Ihre Daten werden vertraulich behandelt und nur den mit der Bearbeitung betrauten Personen zugänglich gemacht. Eine Weitergabe an Dritte erfolgt nur, soweit sie zur Bearbeitung erforderlich, von Ihnen veranlasst oder gesetzlich vorgeschrieben ist. Weitere Informationen erhalten Sie bei: 3 Steps Ahead Patentanwälte UG, ${KANZLEI_ANSCHRIFT}.`,
+    `Die Verarbeitung erfolgt nur, soweit sie für die Anbahnung oder Durchführung des Beratungsverhältnisses erforderlich ist, zur Erfüllung rechtlicher Pflichten notwendig ist oder eine rechtliche Grundlage beziehungsweise Einwilligung besteht. Ihre Daten werden vertraulich behandelt und nur den mit der Bearbeitung betrauten Personen zugänglich gemacht. Eine Weitergabe an Dritte erfolgt nur, soweit sie zur Bearbeitung erforderlich, von Ihnen veranlasst oder gesetzlich vorgeschrieben ist. Weitere Informationen erhalten Sie bei: OTT & SEBASTIAN Patentanwaltskanzlei UG, ${KANZLEI_ANSCHRIFT}.`,
   ],
   vermoegenTitel: '4. Vermögensübersicht',
   vermoegenEinleitung:

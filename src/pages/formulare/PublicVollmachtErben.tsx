@@ -16,7 +16,7 @@ export function PublicVollmachtErben() {
   const [bevollmaechtigterName, setBevollmaechtigterName] = useState('')
   const [bevollmaechtigterWohnhaft, setBevollmaechtigterWohnhaft] = useState('')
   const [rechtsgeschaeft, setRechtsgeschaeft] = useState('')
-  const [ort, setOrt] = useState('Stuttgart')
+  const [ort, setOrt] = useState('Heiligenhaus')
   const [signatur, setSignatur] = useState<string | null>(null)
   const [error, setError] = useState('')
 
@@ -58,7 +58,7 @@ export function PublicVollmachtErben() {
     setError('')
     setSenden(true)
 
-    const aktivitaetText = `Allgemeine Vollmacht digital ausgefüllt und unterschrieben in ${ort || 'Stuttgart'}. Vollmachtgeber wohnhaft: ${vollmachtgeberWohnhaft || '–'}. Bevollmächtigt: ${bevollmaechtigterName}${bevollmaechtigterWohnhaft ? ' (' + bevollmaechtigterWohnhaft + ')' : ''}. Rechtsgeschäft: ${rechtsgeschaeft}.`
+    const aktivitaetText = `Allgemeine Vollmacht digital ausgefüllt und unterschrieben in ${ort || 'Heiligenhaus'}. Vollmachtgeber wohnhaft: ${vollmachtgeberWohnhaft || '–'}. Bevollmächtigt: ${bevollmaechtigterName}${bevollmaechtigterWohnhaft ? ' (' + bevollmaechtigterWohnhaft + ')' : ''}. Rechtsgeschäft: ${rechtsgeschaeft}.`
 
     try {
       await sendePublicFormular({
@@ -94,7 +94,7 @@ export function PublicVollmachtErben() {
     <div className="min-h-screen bg-slate-50 px-4 py-10">
       <div className="mx-auto max-w-xl">
         <div className="mb-6 text-center">
-          <p className="text-xs font-medium uppercase tracking-wide text-accent-600">3 Steps Ahead Patentanwälte · {KANZLEI_ANSCHRIFT}</p>
+          <p className="text-xs font-medium uppercase tracking-wide text-accent-600">OTT & SEBASTIAN Patentanwaltskanzlei · {KANZLEI_ANSCHRIFT}</p>
           <h1 className="mt-1 text-xl font-bold text-slate-800">Allgemeine Vollmacht</h1>
         </div>
 
@@ -145,7 +145,7 @@ export function PublicVollmachtErben() {
             {senden ? 'Wird übermittelt …' : 'Vollmacht unterschreiben & absenden'}
           </PrimaryButton>
           <p className="hidden print:block print:mt-4 print:text-xs print:text-slate-400">
-            Bitte ausgedruckt, handschriftlich ausgefüllt und unterschrieben an die 3 Steps Ahead Patentanwälte zurückgeben (per Post, persönlich oder eingescannt per E-Mail).
+            Bitte ausgedruckt, handschriftlich ausgefüllt und unterschrieben an die OTT & SEBASTIAN Patentanwaltskanzlei zurückgeben (per Post, persönlich oder eingescannt per E-Mail).
           </p>
         </Card>
       </div>

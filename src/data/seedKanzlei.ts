@@ -1,4 +1,4 @@
-// Startstand von „3 Steps Ahead Patentanwälte“: keine Akten, Rechnungen, Projekte oder To-dos.
+// Startstand von „OTT & SEBASTIAN Patentanwaltskanzlei“: keine Akten, Rechnungen, Projekte oder To-dos.
 // Die Beispieldaten wurden am 07.12.2026 auf Wunsch gelöscht; erhalten sind nur die Vorlagen
 // (Vollmacht, Erfindungsmeldung, Vertragsmuster), die als Werkzeug dienen.
 import type { Kunde, Rechnung, Protokoll, Konzept, Beratungsvertrag, Vorlage, ToDoEintrag } from '../types'
@@ -72,7 +72,7 @@ const vollmachtDpma = `VOLLMACHT
 
 Hiermit bevollmächtige(n) ich/wir, {name},
 
-die Patentanwälte 3 Steps Ahead, Jens Sebastian und Kollegen, Königstraße 17, 70173 Stuttgart,
+die OTT & SEBASTIAN Patentanwaltskanzlei, Jens Sebastian und Kollegen, Geranienweg 7, 42579 Heiligenhaus,
 
 mich/uns in allen Angelegenheiten des gewerblichen Rechtsschutzes vor dem Deutschen Patent- und Markenamt, dem Bundespatentgericht, dem Europäischen Patentamt und dem Amt der Europäischen Union für geistiges Eigentum zu vertreten, insbesondere Anmeldungen einzureichen, Anträge zu stellen und zurückzunehmen, Gebühren zu zahlen und Zustellungen entgegenzunehmen.
 
@@ -110,7 +110,7 @@ Lizenzgeber                      Lizenznehmer`
 
 const mandatsvereinbarung = `MANDATSVEREINBARUNG
 
-zwischen {name} und den Patentanwälten 3 Steps Ahead
+zwischen {name} und der OTT & SEBASTIAN Patentanwaltskanzlei
 
 1. Gegenstand: Anmeldung, Verteidigung und Verwaltung von Schutzrechten für ______________________.
 2. Vergütung: Stundenhonorar 290,00 € zzgl. USt; Amtsgebühren und Auslagen werden gesondert und ohne Aufschlag weiterberechnet.

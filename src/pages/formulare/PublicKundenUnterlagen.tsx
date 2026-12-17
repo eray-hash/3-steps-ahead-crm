@@ -208,7 +208,7 @@ function Rahmen({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-slate-50 px-4 py-8 sm:py-12">
       <div className="mx-auto max-w-xl">
-        <p className="mb-5 text-center text-xs font-medium uppercase tracking-wide text-accent-600">3 Steps Ahead Patentanwälte · Königstraße 17, 70173 Stuttgart</p>
+        <p className="mb-5 text-center text-xs font-medium uppercase tracking-wide text-accent-600">OTT & SEBASTIAN Patentanwaltskanzlei · Geranienweg 7, 42579 Heiligenhaus</p>
         {children}
       </div>
     </div>
@@ -384,7 +384,7 @@ function UnterlagenSeite({ token }: { token: string }) {
           <Lock size={14} className="-mt-0.5 mr-1 inline-block align-middle" />
           Die Übertragung ist verschlüsselt. Ihre Dateien kommen direkt zu uns.
         </p>
-        <p>Bei Fragen erreichen Sie uns unter den Ihnen bekannten Kontaktdaten der 3 Steps Ahead Patentanwälte.</p>
+        <p>Bei Fragen erreichen Sie uns unter den Ihnen bekannten Kontaktdaten der OTT & SEBASTIAN Patentanwaltskanzlei.</p>
       </div>
     </Rahmen>
   )

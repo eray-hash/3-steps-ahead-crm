@@ -1,5 +1,5 @@
-// PDF-Dokumente der Vorführung: Brief, Protokoll, Schriftsatz, Angebot, Rechnung — mit dem Logo von
-// 3 Steps Ahead im Kopf und dem Vermerk „Vorführung“ in der Fußzeile.
+// PDF-Dokumente der Vorführung: Brief, Protokoll, Schriftsatz, Angebot, Rechnung — mit dem Zeichen von
+// OTT & SEBASTIAN im Kopf und dem Vermerk „Vorführung“ in der Fußzeile.
 import { PDFDocument, type PDFFont, type PDFPage, rgb, StandardFonts } from 'npm:pdf-lib@1.17.1'
 import { LOGO_MASSE, LOGO_PNG_BASE64 } from './logo.ts'
 
@@ -26,7 +26,8 @@ export type Dokument = {
 function filter(font: PDFFont): (s: string) => string {
   const erlaubt = new Set(font.getCharacterSet())
   const ersatz: Record<string, string> = { '✓': 'x', '→': '->', '•': '-', '…': '...', ' ': ' ', ' ': ' ', ' ': ' ' }
-  return (s) => [...s].map((z) => (erlaubt.has(z.codePointAt(0)!) ? z : ersatz[z] ?? (z === '\t' ? '  ' : '?'))).join('')
+  // Zeilenumbrüche bleiben stehen, sonst druckt der Brief „??“ statt eines Absatzes.
+  return (s) => [...s.replace(/\r/g, '')].map((z) => (z === '\n' || erlaubt.has(z.codePointAt(0)!) ? z : ersatz[z] ?? (z === '\t' ? '  ' : '?'))).join('')
 }
 
 function umbrechen(text: string, font: PDFFont, groesse: number, breite: number): string[] {
@@ -58,7 +59,7 @@ export async function erstellePdf(d: Dokument): Promise<Uint8Array> {
   const s = filter(normal)
   const logo = await doc.embedPng(Uint8Array.from(atob(LOGO_PNG_BASE64), (c) => c.charCodeAt(0)))
   doc.setTitle(s(d.titel))
-  doc.setAuthor('3 Steps Ahead Patentanwälte')
+  doc.setAuthor('OTT & SEBASTIAN Patentanwaltskanzlei')
   doc.setCreator('Fundament CRM (Vorführung)')
 
   const seiten: PDFPage[] = []
@@ -67,11 +68,11 @@ export async function erstellePdf(d: Dokument): Promise<Uint8Array> {
   const neueSeite = (erste: boolean) => {
     seite = doc.addPage([A4.b, A4.h])
     seiten.push(seite)
-    const lb = 52 * MM
-    const lh = (lb * LOGO_MASSE.hoehe) / LOGO_MASSE.breite
+    const lh = 17 * MM
+    const lb = (lh * LOGO_MASSE.breite) / LOGO_MASSE.hoehe
     seite.drawImage(logo, { x: A4.b - R - lb, y: A4.h - 18 * MM - lh, width: lb, height: lh })
     if (erste) {
-      seite.drawText(s('3 Steps Ahead Patentanwälte · Recht · Wirtschaft · Technik'), { x: L, y: A4.h - 52 * MM, size: 7.5, font: normal, color: GRAU })
+      seite.drawText(s('OTT & SEBASTIAN Patentanwaltskanzlei'), { x: L, y: A4.h - 52 * MM, size: 7.5, font: normal, color: GRAU })
     }
     y = erste ? A4.h - 58 * MM : A4.h - 40 * MM
   }
@@ -129,7 +130,7 @@ export async function erstellePdf(d: Dokument): Promise<Uint8Array> {
   zeile('Mit freundlichen Grüßen', 10.5)
   y -= 14
   zeile(d.verfasser, 10.5, fett)
-  zeile('Patentanwalt · 3 Steps Ahead', 9.5, normal, GRAU)
+  zeile('Patentanwalt · OTT & SEBASTIAN', 9.5, normal, GRAU)
 
   seiten.forEach((p, i) => {
     p.drawLine({ start: { x: L, y: 18 * MM }, end: { x: A4.b - R, y: 18 * MM }, thickness: 0.6, color: LINIE })

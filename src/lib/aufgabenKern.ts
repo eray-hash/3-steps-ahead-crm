@@ -95,7 +95,7 @@ export function lageVon(datumIso: string | undefined, heute: string): Lage {
   return 'spaeter'
 }
 
-/** Nur echte Personen: das Sammelkonto „3 Steps Ahead“ und Testzugänge zählen nicht. */
+/** Nur echte Personen: das Sammelkonto „OTT & SEBASTIAN“ und Testzugänge zählen nicht. */
 export function personenNamen(namen: string[]): string[] {
   return [...new Set(namen.map((n) => n.trim()).filter((n) => n && !/holding/i.test(n) && !/^test\b/i.test(n)))]
 }

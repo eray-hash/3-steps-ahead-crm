@@ -357,7 +357,7 @@ function WillkommenKarte() {
     <div className="mb-5 flex items-start gap-3 rounded-xl border border-accent-100 bg-accent-50/60 p-4 text-sm text-slate-700">
       <Logo hoehe={28} className="mt-0.5 hidden sm:inline-flex" />
       <p className="flex-1 leading-relaxed">
-        <span className="font-semibold text-slate-800">Willkommen in der Vorführversion von 3 Steps Ahead.</span> Jedes Mandat aus drei Blickwinkeln: rechtlich, wirtschaftlich, technisch. Die Mandantenverwaltung startet leer:
+        <span className="font-semibold text-slate-800">Willkommen in der Vorführversion von OTT & SEBASTIAN.</span> Jedes Mandat aus drei Blickwinkeln: rechtlich, wirtschaftlich, technisch. Die Mandantenverwaltung startet leer:
         Legen Sie Mandanten, Fristen und Aufgaben selbst an. Alles bleibt nur in diesem Browser gespeichert.
       </p>
       <button onClick={schliessen} className="flex-shrink-0 rounded-md p-1 text-slate-400 hover:bg-white hover:text-slate-600" aria-label="Hinweis schließen" title="Schließen">

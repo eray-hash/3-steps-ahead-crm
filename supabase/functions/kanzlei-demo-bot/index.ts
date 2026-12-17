@@ -1,4 +1,4 @@
-// Telegram-Assistent der Vorführfassung „3 Steps Ahead Patentanwälte“ (04.12.2026) — kann dasselbe wie der
+// Telegram-Assistent der Vorführfassung für OTT & SEBASTIAN Patentanwaltskanzlei (04.12.2026) — kann dasselbe wie der
 // Assistent der Mayer Holding: Fragen zu Akten, Fristen, To-dos, Terminen und Rechnungen beantworten,
 // Akten anlegen und ändern, Notizen, Fristen, To-dos, Termine, Rechnungen (als PDF), Schreiben als PDF,
 // Fotos und PDFs lesen und ablegen, Sprachnachrichten, Erinnerungen, Mail-Entwürfe und ein Morgen-Briefing.
@@ -16,7 +16,7 @@ const GROQ_API_KEY = Deno.env.get('GROQ_API_KEY') ?? ''
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
 const MODELL = 'claude-sonnet-5-5'
 const NUTZER = 'Jens Sebastian'
-const NAMEN = 'Jens Sebastian, 3 Steps Ahead, DPMA, EPA, EUIPO, Patent, Gebrauchsmuster, Marke, Prioritätsfrist, Prüfungsbescheid, Einspruch, Erfindungsmeldung'
+const NAMEN = 'Jens Sebastian, Ott & Sebastian, DPMA, EPA, EUIPO, Patent, Gebrauchsmuster, Marke, Prioritätsfrist, Prüfungsbescheid, Einspruch, Erfindungsmeldung'
 const TAGESGRENZE = 200
 const zaehler = new Map<string, number>()
 
@@ -100,7 +100,7 @@ async function speichereChat(chatId: number, chat: Chat) {
 function anweisung(stand: Stand): string {
   const j = berlinJetzt()
   const wochentag = new Intl.DateTimeFormat('de-DE', { weekday: 'long', timeZone: 'Europe/Berlin' }).format(new Date())
-  return `Du bist der persönliche KI-Assistent der Patentanwaltskanzlei „3 Steps Ahead“ (Recht · Wirtschaft · Technik) in Telegram — Teil des CRM-Systems „Fundament CRM“. Angemeldet ist ${NUTZER}, Patentanwalt. Jetzt: ${wochentag}, ${j.datum.slice(8, 10)}.${j.datum.slice(5, 7)}.${j.datum.slice(0, 4)}, ${j.text} Uhr.
+  return `Du bist der persönliche KI-Assistent der Patentanwaltskanzlei „OTT & SEBASTIAN“ in Telegram — Teil des CRM-Systems „Fundament CRM“. Angemeldet ist ${NUTZER}, Patentanwalt. Jetzt: ${wochentag}, ${j.datum.slice(8, 10)}.${j.datum.slice(5, 7)}.${j.datum.slice(0, 4)}, ${j.text} Uhr.
 
 Der Stand startet leer: Es gibt nur Akten, Fristen, To-dos, Termine und Rechnungen, die der Nutzer selbst angelegt hat. Ist noch nichts da, sag das schlicht und biete an, etwas anzulegen. Du arbeitest wirklich: Mit den Werkzeugen legst du an, änderst, erstellst PDFs und setzt Erinnerungen — alles bleibt in diesem Chat gespeichert. Nur E-Mails gehen nie wirklich raus.
 
@@ -188,7 +188,7 @@ async function arbeite(chatId: number, chat: Chat, inhalt: any[], merktext: stri
 
 const BEGRUESSUNG = `Guten Tag, Herr Sebastian.
 
-Ich bin Ihr Kanzleiassistent von 3 Steps Ahead. Schreiben oder sprechen Sie einfach, z. B.:
+Ich bin Ihr Kanzleiassistent von OTT & SEBASTIAN. Schreiben oder sprechen Sie einfach, z. B.:
 • Was steht heute an?
 • Welche Fristen laufen diese Woche ab?
 • Leg eine Akte an: Muster GmbH, Patente, Ansprechpartnerin Frau Muster.

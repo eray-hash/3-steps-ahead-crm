@@ -151,8 +151,8 @@ export function autoWert(feldName: string, ctx: FuellKontext): string | undefine
   const kunde = ctx.kunde
 
   if (k === 'datum' || k === 'heutiges datum' || k === 'datum heute') return ctx.heute
-  if (k === 'ort datum') return `Stuttgart, ${ctx.heute}`
-  if (k === 'ort') return 'Stuttgart'
+  if (k === 'ort datum') return `Heiligenhaus, ${ctx.heute}`
+  if (k === 'ort') return 'Heiligenhaus'
   if (hat('berater', 'bearbeiter', 'protokollfuehrer', 'sachbearbeiter') && !hat('steuerberater')) return ctx.mitarbeiter || undefined
 
   if (!kunde) return undefined

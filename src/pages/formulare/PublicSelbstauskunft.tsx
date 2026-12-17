@@ -124,7 +124,7 @@ export function PublicSelbstauskunft() {
     <div className="min-h-screen bg-slate-50 px-4 py-10">
       <div className="mx-auto max-w-xl">
         <div className="mb-6 text-center">
-          <p className="text-xs font-medium uppercase tracking-wide text-accent-600">3 Steps Ahead Patentanwälte · Königstraße 17, 70173 Stuttgart</p>
+          <p className="text-xs font-medium uppercase tracking-wide text-accent-600">OTT & SEBASTIAN Patentanwaltskanzlei · Geranienweg 7, 42579 Heiligenhaus</p>
           <h1 className="mt-1 text-xl font-bold text-slate-800">Selbstauskunft</h1>
           <p className="mt-1 text-sm text-slate-500">für {kunde.firma}</p>
         </div>
@@ -163,7 +163,7 @@ export function PublicSelbstauskunft() {
           <h3 className="mb-2 mt-4 text-sm font-semibold text-slate-700">Einverständnis &amp; Datenschutz</h3>
           <label className="mb-4 flex items-start gap-2 text-sm text-slate-600">
             <input type="checkbox" checked={einverstanden} onChange={(e) => setEinverstanden(e.target.checked)} className="mt-0.5 rounded" />
-            Ich bin damit einverstanden, dass die hier gemachten Angaben für die Beratung bei der 3 Steps Ahead Patentanwälte gespeichert und verarbeitet werden. *
+            Ich bin damit einverstanden, dass die hier gemachten Angaben für die Beratung bei der OTT & SEBASTIAN Patentanwaltskanzlei gespeichert und verarbeitet werden. *
           </label>
           <p className="mb-4 text-xs text-slate-400">
             Ihre Daten werden ausschließlich im Rahmen der laufenden Beratung verwendet. Eine Weitergabe an Dritte erfolgt nicht.
@@ -185,7 +185,7 @@ export function PublicSelbstauskunft() {
             {senden ? 'Wird übermittelt …' : 'Absenden'}
           </PrimaryButton>
           <p className="hidden print:block print:mt-4 print:text-xs print:text-slate-400">
-            Bitte ausgedruckt, handschriftlich ausgefüllt und unterschrieben an die 3 Steps Ahead Patentanwälte zurückgeben (per Post, persönlich oder eingescannt per E-Mail).
+            Bitte ausgedruckt, handschriftlich ausgefüllt und unterschrieben an die OTT & SEBASTIAN Patentanwaltskanzlei zurückgeben (per Post, persönlich oder eingescannt per E-Mail).
           </p>
         </Card>
       </div>

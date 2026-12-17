@@ -131,7 +131,7 @@ export function PublicVollmachtBeratung() {
           felder,
           erlaeuterung: wortlaut(gueltigerTyp, { name: kunde!.ansprechpartner, geburtsdatum, adresse, steuernummer, bank }),
           signaturDataUrl: signatur,
-          ort: 'Stuttgart',
+          ort: 'Heiligenhaus',
           datum: today(),
         })
         behoerde = { email: behoerdeEmail, name: behoerdeName || 'Finanzamt', pdfBase64: pdf.base64, pdfFilename: `${TITEL[gueltigerTyp]}.pdf` }
@@ -169,7 +169,7 @@ export function PublicVollmachtBeratung() {
     <div className="min-h-screen bg-slate-50 px-4 py-10">
       <div className="mx-auto max-w-xl">
         <div className="mb-6 text-center">
-          <p className="text-xs font-medium uppercase tracking-wide text-accent-600">3 Steps Ahead Patentanwälte · {KANZLEI_ANSCHRIFT}</p>
+          <p className="text-xs font-medium uppercase tracking-wide text-accent-600">OTT & SEBASTIAN Patentanwaltskanzlei · {KANZLEI_ANSCHRIFT}</p>
           <h1 className="mt-1 text-xl font-bold text-slate-800">{TITEL[gueltigerTyp]}</h1>
         </div>
 
@@ -254,7 +254,7 @@ export function PublicVollmachtBeratung() {
             {senden ? 'Wird übermittelt …' : 'Vollmacht unterschreiben & absenden'}
           </PrimaryButton>
           <p className="hidden print:block print:mt-4 print:text-xs print:text-slate-400">
-            Bitte ausgedruckt, handschriftlich ausgefüllt und unterschrieben an die 3 Steps Ahead Patentanwälte zurückgeben (per Post, persönlich oder eingescannt per E-Mail).
+            Bitte ausgedruckt, handschriftlich ausgefüllt und unterschrieben an die OTT & SEBASTIAN Patentanwaltskanzlei zurückgeben (per Post, persönlich oder eingescannt per E-Mail).
           </p>
         </Card>
       </div>

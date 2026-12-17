@@ -98,7 +98,7 @@ export function PublicMandantenfragebogenErben() {
     <div className="min-h-screen bg-slate-50 px-4 py-10">
       <div className="mx-auto max-w-xl">
         <div className="mb-6 text-center">
-          <p className="text-xs font-medium uppercase tracking-wide text-accent-600">3 Steps Ahead Patentanwälte · {KANZLEI_ANSCHRIFT}</p>
+          <p className="text-xs font-medium uppercase tracking-wide text-accent-600">OTT & SEBASTIAN Patentanwaltskanzlei · {KANZLEI_ANSCHRIFT}</p>
           <h1 className="mt-1 text-xl font-bold text-slate-800">{F.titel}</h1>
           <p className="text-sm text-slate-500">{F.untertitel}</p>
         </div>
